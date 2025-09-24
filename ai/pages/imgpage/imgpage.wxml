@@ -1,0 +1,14 @@
+<view class="container">
+  <view class="upload-button" bindtap="chooseFile">
+    <text>选择文件上传</text>
+  </view>
+  <view class="file-info" wx:if="{{filePath}}">
+    <text>已选择文件: {{fileName}}</text>
+    <text>文件大小: {{fileSize}} KB</text>
+    <button bindtap="uploadFile">上传文件</button>
+  </view>
+  <view class="result" wx:if="{{uploadResult}}">
+    <text>上传结果:</text>
+    <text>{{uploadResult}}</text>
+  </view>
+</view>

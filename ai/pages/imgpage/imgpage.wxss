@@ -1,0 +1,20 @@
+.container {
+  padding: 20px;
+}
+
+.upload-button {
+  background-color: #1aad19;
+  color: white;
+  padding: 15px 0;
+  text-align: center;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.file-info {
+  margin-bottom: 20px;
+}
+
+.result {
+  margin-top: 20px;
+}

@@ -1,0 +1,162 @@
+<!--pages/chat/chat.wxml-->
+<view class="chat-container">
+  <!-- 错误提示 -->
+  <view class="error-toast {{showTokenError ? 'show' : ''}}" wx:if="{{showTokenError}}">
+    <view class="error-content">
+      <text>{{errorMessage}}</text>
+    </view>
+  </view>
+ <!-- <image src="../../img/bj.png" class="bg-image" mode="aspectFill"/> -->
+  <!-- 聊天消息列表 -->
+  <scroll-view 
+    scroll-y 
+    class="chat-list" 
+    scroll-into-view="{{scrollToMessage}}" 
+   	scroll-x="true"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+    scroll-top="{{scrollTop}}"
+  >
+
+    <view class="message-list-container">
+        <view class="prompt">
+          <image src="../../img/prompt_bg.png"  class="prompt-image"></image>
+          <!-- <image src="../../img/cloud-robot.png"   class="prompt-bot-image"></image> -->
+          <view class="prompt-content">HI~你好,我是容器云小助手!</view>
+            <!-- 猜你想问-->
+            <view class="prompt-tips" >
+            <view class="question-text"><image src="../../img/wenhao.svg" />猜你想问</view>
+            <view bindtap="onNextButtonClick"class="change-text" ><image src="../../img/cycle.svg" /> 换一批</view>
+          </view>
+          <!-- 问题列表-->
+         <view  class="question-list">
+            <view wx:for="{{currentQuestionList}}" 
+                  wx:key="index" 
+                  id="question-{{index}}" 
+                  wx:for-item="item" 
+                  class="question"
+                  bindtap="onQuestionTap"
+                  data-question="{{item}}" >
+                  {{item}} 
+            </view>
+        </view>
+    
+    </view>
+      
+      <view 
+        wx:for="{{messageList}}" 
+        wx:key="index" 
+        id="message-{{index}}" 
+        class="message {{item.type === 'bot' ? 'bot-message' : 'user-message'}}"
+      >
+      <!-- 提示：-->
+        <!-- 文本内容 -->
+        <view class="message-content {{item.isError ? 'error' : ''}}" wx:if="{{item.content}}">
+          {{item.content}}
+          <!-- <rich-text nodes="{{item.content}}"></rich-text> -->
+          <!-- <towxml nodes="{{item.content}}"/> -->
+        </view>
+        <!-- 多图片内容 -->
+        <block wx:if="{{item.images}}">
+          <view class="message-images">
+            <view 
+              wx:for="{{item.images}}" 
+              wx:for-item="imageUrl"
+              wx:for-index="imgIndex"
+              wx:key="imgIndex"
+              class="message-image"
+            >
+              <image 
+                src="{{imageUrl}}" 
+                mode="aspectFill" 
+                data-src="{{imageUrl}}"
+                data-urls="{{item.images}}"
+                bindtap="previewImage" 
+                binderror="onImageError"
+                data-index="{{index}}-{{imgIndex}}"
+              ></image>
+            </view>
+          </view>
+        </block>
+        <!-- 单张图片内容 -->
+        <block wx:if="{{item.image}}">
+          <view class="message-images">
+            <view class="message-image single-image">
+              <image 
+                src="{{item.image}}" 
+                mode="widthFix" 
+                data-src="{{item.image}}"
+                data-urls="{{[item.image]}}"
+                bindtap="previewImage" 
+                binderror="onImageError"
+                data-index="{{index}}"
+              ></image>
+            </view>
+          </view>
+        </block>
+        <!-- 相关问题按钮组 -->
+        <view class="related-questions" wx:if="{{item.type === 'bot' && item.relatedQuestions}}">
+          <view 
+            wx:for="{{item.relatedQuestions}}" 
+            wx:for-item="question" 
+            wx:key="index"
+            class="question-btn"
+            bindtap="onQuestionTap"
+            data-question="{{question}}"
+          >
+           <image src="../../img/tip.svg"></image> {{question}}
+          </view>
+        </view>
+      </view>
+      <!-- 用于滚动到底部的空白占位元素 -->
+      <view id="message-bottom" style="height: 20rpx;"></view>
+    </view>
+  </scroll-view>
+
+  <!-- 图片预览区域 -->
+  <view class="image-preview-area" wx:if="{{tempImages.length > 0}}">
+    <view class="preview-container" wx:for="{{tempImages}}" wx:key="index">
+      <image 
+        src="{{item}}" 
+        mode="aspectFit" 
+        class="preview-image"
+        binderror="onPreviewImageError"
+        data-index="{{index}}"
+      ></image>
+      <view class="delete-btn" bindtap="deleteImage" data-index="{{index}}">
+        <view class="delete-icon"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部输入区域 -->
+  <view class="input-area">
+    <view class="input-cent">
+       <view class="tool-item ">
+        <image src="../../img/yuyin.svg" class="yuyin"></image>
+      </view>
+      <!-- disabled="{{isLoading}}" -->
+      <input 
+        class="message-input" 
+        placeholder="对小助手提问吧" 
+        value="{{inputValue}}"
+        bindinput="onInput"
+        bindconfirm="sendMessage"
+        cursor-spacing="30"
+      />
+     
+      <view class="input-tools" style="padding-right:0;">
+        <view class="tool-item" bindtap="chooseImage">
+    
+          <image src="../../img/phone.svg" class="tool-icon"/>
+        </view>
+      </view>
+    </view>
+    <view 
+      class="send-btn {{(!inputValue && !tempImages.length) || isLoading ? 'disabled' : ''}}"
+      bindtap="sendMessage"
+    >
+      <image class="send-icon" src="/img/jijianfasong.svg" mode="aspectFit"></image>
+    </view>
+  </view>
+</view>

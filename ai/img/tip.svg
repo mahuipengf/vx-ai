@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="15px" height="15px" viewBox="0 0 15 15" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组 4</title>
+    <defs>
+        <linearGradient x1="0%" y1="50%" x2="99.6840684%" y2="50%" id="linearGradient-1">
+            <stop stop-color="#A9D2FF" offset="0%"></stop>
+            <stop stop-color="#639AFF" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="ai图片" transform="translate(-23.000000, -726.000000)">
+            <g id="编组-7" transform="translate(13.000000, 717.000000)">
+                <g id="编组-4" transform="translate(10.000000, 9.000000)">
+                    <path d="M7.5,0 C11.6421356,0 15,3.35786438 15,7.5 L15,7.5 L15,15 L7.5,15 C3.35786438,15 0,11.6421356 0,7.5 C0,3.35786438 3.35786438,0 7.5,0 Z" id="形状结合" fill="url(#linearGradient-1)"></path>
+                    <text id="#" font-family="PingFangSC-Semibold, PingFang SC" font-size="10" font-weight="500" fill="#FFFFFF">
+                        <tspan x="5" y="11">#</tspan>
+                    </text>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
